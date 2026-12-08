@@ -1,6 +1,6 @@
 // paulwoodley.com is a single page. Serve the home page and its image;
 // send every other path back to the home page.
-const SERVED = new Set(["/", "/index.html", "/lobby.jpg", "/robots.txt"]);
+const SERVED = new Set(["/", "/index.html", "/lobby.jpg", "/pw-logo.png", "/favicon.png", "/robots.txt"]);
 
 export default {
   async fetch(request, env) {
