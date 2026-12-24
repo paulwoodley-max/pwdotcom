@@ -12,6 +12,16 @@ export default {
         hasPrivacy: SERVED.has("/privacy.html"),
       }), { headers: { "content-type": "application/json" } });
     }
+    if (url.pathname === "/__debug-asset") {
+      const assetReq = new Request(new URL("/privacy.html", url.origin), request);
+      const assetRes = await env.ASSETS.fetch(assetReq);
+      const bodyText = await assetRes.clone().text();
+      return new Response(JSON.stringify({
+        status: assetRes.status,
+        headers: [...assetRes.headers.entries()],
+        bodyStart: bodyText.slice(0, 80),
+      }), { headers: { "content-type": "application/json" } });
+    }
     if (SERVED.has(url.pathname)) {
       return env.ASSETS.fetch(request);
     }
