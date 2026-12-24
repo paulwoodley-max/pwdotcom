@@ -101,18 +101,14 @@
       <img class="logo" src="/pw-logo.png" width="64" height="64" alt="PW logo">
       <h1>Paul Woodley</h1>
       <p class="lead">Leave your details and Paul will be in touch.</p>
-      <form method="POST" action="https://email.hotelresponse.com/proc.php" id="contact-form">
-        <input type="hidden" name="u" value="8">
-        <input type="hidden" name="f" value="8">
-        <input type="hidden" name="s">
-        <input type="hidden" name="c" value="0">
-        <input type="hidden" name="m" value="0">
-        <input type="hidden" name="act" value="sub">
-        <input type="hidden" name="v" value="2">
-        <input type="hidden" name="or" value="8de14ca3-bf94-4acc-ada1-bbde0f621ac7">
+      <form method="POST" action="https://api.web3forms.com/submit" id="contact-form">
+        <input type="hidden" name="access_key" value="58fdcdc1-05cb-4669-a87d-82499342ff1a">
+        <input type="hidden" name="subject" value="New contact request - paulwoodley.com">
+        <input type="hidden" name="from_name" value="paulwoodley.com contact form">
+        <input type="hidden" name="redirect" value="https://paulwoodley.com/?sent=1">
 
         <label for="fullname">Full name</label>
-        <input type="text" id="fullname" name="fullname" autocomplete="name" required>
+        <input type="text" id="fullname" name="name" autocomplete="name" required>
 
         <label for="email">Email</label>
         <input type="email" id="email" name="email" autocomplete="email" required>
