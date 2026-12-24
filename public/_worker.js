@@ -5,6 +5,13 @@ const SERVED = new Set(["/", "/index.html", "/lobby.jpg", "/pw-logo.png", "/favi
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/__debug") {
+      return new Response(JSON.stringify({
+        pathname: url.pathname,
+        served: [...SERVED],
+        hasPrivacy: SERVED.has("/privacy.html"),
+      }), { headers: { "content-type": "application/json" } });
+    }
     if (SERVED.has(url.pathname)) {
       return env.ASSETS.fetch(request);
     }
