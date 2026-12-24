@@ -58,7 +58,7 @@
   h1 { margin: 0 0 4px; font-size: 26px; font-weight: 600; letter-spacing: 0.01em; }
   p.lead { margin: 0 0 20px; font-size: 15px; color: rgba(255, 255, 255, 0.82); }
   label { display: block; margin: 0 0 6px; font-size: 13px; font-weight: 600; color: rgba(255, 255, 255, 0.9); }
-  input[type="text"], input[type="email"], input[type="tel"] {
+  input[type="text"], input[type="email"], input[type="tel"], select, textarea {
     display: block;
     width: 100%;
     margin: 0 0 14px;
@@ -70,7 +70,22 @@
     border: 1px solid transparent;
     border-radius: 8px;
   }
-  input:focus-visible { outline: 3px solid #e7b872; outline-offset: 1px; }
+  textarea { resize: vertical; min-height: 84px; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #e7b872; outline-offset: 1px; }
+  .consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0 0 14px;
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.82);
+  }
+  .consent input[type="checkbox"] { width: auto; margin: 2px 0 0; flex: none; }
+  .consent a { color: #e7b872; }
+  footer.legal { margin-top: 14px; text-align: center; font-size: 12px; color: rgba(255, 255, 255, 0.55); }
+  footer.legal a { color: rgba(255, 255, 255, 0.72); text-decoration: none; }
+  footer.legal a:hover { text-decoration: underline; }
   button {
     width: 100%;
     margin-top: 6px;
@@ -116,6 +131,25 @@
         <label for="phone">Phone</label>
         <input type="tel" id="phone" name="phone" autocomplete="tel" required>
 
+        <label for="subject-select">What's this about?</label>
+        <select id="subject-select" name="topic" required>
+          <option value="" disabled selected>Choose one</option>
+          <option value="Christian Confidence Coaching">Christian Confidence Coaching</option>
+          <option value="Hotel Revenue Growth Strategy">Hotel Revenue Growth Strategy</option>
+          <option value="Lifestyle by Design (50+ Ex-Hotelier)">Lifestyle by Design (50+ Ex-Hotelier)</option>
+          <option value="Hotel Response">Hotel Response</option>
+          <option value="Speaking">Speaking</option>
+          <option value="Something else">Something else</option>
+        </select>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="A few words about what you need"></textarea>
+
+        <label class="consent" for="consent">
+          <input type="checkbox" id="consent" name="consent" value="Agreed" required>
+          <span>I agree to be contacted about this inquiry and have read the <a href="/privacy.html">Privacy Policy</a> and <a href="/terms.html">Terms</a>.</span>
+        </label>
+
         <button type="submit">Send</button>
       </form>
     </div>
@@ -124,6 +158,7 @@
       <h1>Thank you.</h1>
       <p>Paul will be in touch.</p>
     </div>
+    <footer class="legal"><a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a></footer>
   </main>
 </div>
 <script>
